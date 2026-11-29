@@ -58,6 +58,16 @@ jobs:
         run: uv run ruff format --check .
       - name: Check types with ty
         run: uv run ty check --python-version ${{ matrix.python-version }} --output-format github
+      - name: Check the standalone config helper on Python 3.10
+        if: matrix.python-version == '3.14'
+        env:
+          UV_PYTHON: '3.10'
+        run: |
+          helper_env="$RUNNER_TEMP/rampa-swap"
+          uv venv --no-project --python 3.10 "$helper_env"
+          VIRTUAL_ENV="$helper_env" uv sync --active --frozen --script scripts/mcp_swap.py
+          .venv/bin/ty check --python "$helper_env/bin/python" --python-version 3.10 scripts/mcp_swap.py
+          "$helper_env/bin/python" scripts/mcp_swap.py --help
       - name: Tests (pytest)
         run: uv run pytest
 

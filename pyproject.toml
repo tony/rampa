@@ -172,6 +172,9 @@ exclude_lines = [
 target-version = "py314"
 line-length = 100
 
+[tool.ruff.per-file-target-version]
+"scripts/mcp_swap.py" = "py310"
+
 [tool.ruff.lint]
 # `select` is deliberately unset: ruff 0.16 enables a curated default rule
 # set, and an explicit `select` would replace it rather than extend it.
