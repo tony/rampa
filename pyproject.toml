@@ -77,7 +77,7 @@ dev = [
   "textual>=3.0",
   "grpcio>=1.70",
   "ruff>=0.17.3",
-  "ty>=0.0.59",
+  "ty==0.0.113",
 ]
 docs = [
   "gp-sphinx==0.1.0a39",
@@ -101,6 +101,7 @@ cache-keys = [
 ]
 
 [tool.uv.exclude-newer-package]
+ty = false
 fastmcp = false
 fastmcp-slim = false
 gp-furo-theme = false
@@ -130,12 +131,6 @@ include = ["LICENSE"]
 
 [tool.ty.environment]
 python-version = "3.14"
-
-[tool.ty.src]
-include = [
-  "src",
-  "tests",
-]
 
 [tool.ty.terminal]
 error-on-warning = true
