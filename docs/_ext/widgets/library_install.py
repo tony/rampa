@@ -95,8 +95,7 @@ async def default(worker: rampa.Worker) -> None:
 """
 
 
-_PEP723_SCRIPT = f"""\
-# /// script
+_PEP723_SCRIPT = f"""# /// script
 # requires-python = ">=3.14"
 # dependencies = [
 #   "rampa",

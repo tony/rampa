@@ -191,7 +191,7 @@ def _parse_state_entry(v: dict[str, t.Any]) -> SwapEntry | None:
     try:
         v = {**v, "seq_no": int(v["seq_no"])}
         return SwapEntry(**v)
-    except KeyError, TypeError, ValueError:
+    except (KeyError, TypeError, ValueError):
         return None
 
 
@@ -1353,7 +1353,7 @@ def gh_pr_summary(repo: pathlib.Path, pr: int) -> dict[str, t.Any] | None:
             ],
             cwd=repo,
         )
-    except OSError, subprocess.CalledProcessError:
+    except (OSError, subprocess.CalledProcessError):
         return None
     try:
         loaded = json.loads(out)
@@ -1489,7 +1489,7 @@ def load_state(*, strict: bool = False) -> dict[tuple[CLIName, Scope], SwapEntry
 
 
 @contextlib.contextmanager
-def _state_lock() -> t.Iterator[None]:
+def _state_lock() -> t.Generator[None, None, None]:
     """Serialize config mutations that share the swap state file."""
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     fd = os.open(STATE_DIR / "state.lock", os.O_RDWR | os.O_CREAT, 0o600)
@@ -2102,7 +2102,7 @@ def _naming_hint(repo: pathlib.Path, server: str) -> str | None:
         try:
             config = load_config(CLIS[cli])
             pointing = _repo_pointing_names(cli, config, repo)
-        except RuntimeError, ValueError, OSError:
+        except (RuntimeError, ValueError, OSError):
             continue
         for name in pointing:
             if name == server:

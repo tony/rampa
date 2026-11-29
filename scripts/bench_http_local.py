@@ -106,8 +106,11 @@ async def run_benchmark(
     await runner.setup()
     site = web.TCPSite(runner, "127.0.0.1", 0)
     await site.start()
-    addr = site._server.sockets[0].getsockname()  # ty: ignore[unresolved-attribute]
-    port: int = addr[1]
+    address = runner.addresses[0]
+    if not isinstance(address, tuple) or not isinstance(address[1], int):
+        msg = "Expected an IP socket address for the HTTP benchmark"
+        raise TypeError(msg)
+    port = address[1]
     url = f"http://127.0.0.1:{port}/bench"
 
     sq: queue.SimpleQueue[Sample | None] = queue.SimpleQueue()
