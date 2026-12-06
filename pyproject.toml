@@ -25,15 +25,6 @@ classifiers = [
 
 keywords = ["load-test", "benchmark", "http", "testing"]
 readme = "README.md"
-packages = [
-  { include = "*", from = "src" },
-]
-include = [
-  { path = "tests", format = "sdist" },
-  { path = "docs", format = "sdist" },
-  { path = "conftest.py", format = "sdist" },
-]
-
 dependencies = [
   "pydantic>=2.0",
   "aiohttp>=3.9",
@@ -52,8 +43,11 @@ rampa-mcp = "rampa.mcp.server:main"
 rampa = "rampa.pytest_plugin"
 
 [project.urls]
-"Bug Tracker" = "https://github.com/tony/rampa/issues"
+Homepage = "https://rampa.git-pull.com"
+Documentation = "https://rampa.git-pull.com"
 Repository = "https://github.com/tony/rampa"
+Changelog = "https://rampa.git-pull.com/history.html"
+Issues = "https://github.com/tony/rampa/issues"
 
 [dependency-groups]
 dev = [
